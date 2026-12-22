@@ -55,7 +55,7 @@ def prepare_file(input_file: str | Path, output_dir: str | Path) -> dict:
     for row in iter_quotation_records(source):
         # O dashboard inicial considera somente mercado à vista (010).
         # A seleção é explícita para não misturar opções, termo e outros mercados.
-        if row["tipo_mercado"] != "010":
+        if row["tipo_mercado"] != "010" or row["codigo_bdi"] != "02":
             continue
         key = (row["ticker"], row["tipo_mercado"])
         agg = grouped[key]
@@ -109,7 +109,7 @@ def prepare_file(input_file: str | Path, output_dir: str | Path) -> dict:
         "registros_mercado_a_vista_exportados": int(sum(x["pregoes_com_cotacao"] for x in summary_rows)),
         "ativos_mercado_a_vista": len(summary_rows),
         "data_geracao_header": summary.generation_date,
-        "criterio_mercado": "010",
+        "criterios_filtro": {"tipo_mercado": "010", "codigo_bdi": "02"},
         "observacao": (
             "Cotações nominais sem ajuste por proventos, eventos corporativos ou inflação. "
             "A variação observada entre primeiro e último fechamento não é retorno total."
