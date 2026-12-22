@@ -4,7 +4,7 @@ import pandas as pd
 
 from b3_dashboard.prepare import prepare_file
 
-from test_cotahist import record
+from tests.test_cotahist import record
 
 
 def create_source(path: Path) -> Path:
