@@ -1,56 +1,40 @@
--- Relacionamentos:
--- DimData[Data] (1) -> FactCotacoes[data_pregao] (*), direção única.
--- DimAtivo[ticker] (1) -> FactCotacoes[ticker] (*), direção única.
--- Marque DimData como tabela de datas no Power BI.
-
-Volume Financeiro Nominal =
-SUM ( FactCotacoes[volume_financeiro] )
-
-Quantidade de Títulos =
-SUM ( FactCotacoes[quantidade_titulos] )
-
-Número de Negócios =
-SUM ( FactCotacoes[numero_negocios] )
-
-Preço Médio Negociado =
-DIVIDE (
-    SUMX ( FactCotacoes, FactCotacoes[preco_medio] * FactCotacoes[numero_negocios] ),
-    [Número de Negócios]
+-- Dados contábeis publicados na DFP da CVM (DRE consolidada).
+-- Valores permanecem na moeda e escala informadas pela companhia.
+Receita Líquida =
+CALCULATE (
+    SUM ( FactDRE[valor_conta] ),
+    FactDRE[codigo_conta] = "3.01"
 )
 
-Fechamento Último Pregão =
-VAR DataMaisRecente =
-    MAXX ( ALLSELECTED ( DimData[Data] ), CALCULATE ( MAX ( FactCotacoes[data_pregao] ) ) )
-RETURN
-    CALCULATE ( MAX ( FactCotacoes[preco_ultimo] ), KEEPFILTERS ( DimData[Data] = DataMaisRecente ) )
-
-Fechamento Primeiro Pregão =
-VAR DataMaisAntiga =
-    MINX ( ALLSELECTED ( DimData[Data] ), CALCULATE ( MIN ( FactCotacoes[data_pregao] ) ) )
-RETURN
-    CALCULATE ( MAX ( FactCotacoes[preco_ultimo] ), KEEPFILTERS ( DimData[Data] = DataMaisAntiga ) )
-
-Variação Observada no Período % =
-DIVIDE ( [Fechamento Último Pregão] - [Fechamento Primeiro Pregão], [Fechamento Primeiro Pregão] )
-
-Amplitude Intradiária Média % =
-AVERAGEX (
-    FactCotacoes,
-    DIVIDE ( FactCotacoes[preco_maximo] - FactCotacoes[preco_minimo], FactCotacoes[preco_abertura] )
+Custo dos Produtos e Serviços =
+CALCULATE (
+    SUM ( FactDRE[valor_conta] ),
+    FactDRE[codigo_conta] = "3.02"
 )
 
-Participação no Volume Selecionado % =
-DIVIDE (
-    [Volume Financeiro Nominal],
-    CALCULATE ( [Volume Financeiro Nominal], ALLSELECTED ( DimAtivo[ticker] ) )
+Resultado Bruto =
+CALCULATE (
+    SUM ( FactDRE[valor_conta] ),
+    FactDRE[codigo_conta] = "3.03"
 )
 
-Ranking de Ativos por Volume =
-RANKX ( ALLSELECTED ( DimAtivo[ticker] ), [Volume Financeiro Nominal], , DESC, DENSE )
+Resultado Antes do Resultado Financeiro e dos Tributos =
+CALCULATE (
+    SUM ( FactDRE[valor_conta] ),
+    FactDRE[codigo_conta] = "3.05"
+)
 
-Pregões com Negociação =
-CALCULATE ( DISTINCTCOUNT ( FactCotacoes[data_pregao] ), FactCotacoes[numero_negocios] > 0 )
+Resultado Líquido do Período =
+CALCULATE (
+    SUM ( FactDRE[valor_conta] ),
+    FactDRE[codigo_conta] = "3.11"
+)
 
--- A variação acima é apenas a diferença entre preços observados no recorte.
--- Não é retorno total nem série ajustada por proventos ou eventos corporativos.
--- Não some períodos de moedas diferentes sem tratamento metodológico.
+Margem Líquida % =
+DIVIDE ( [Resultado Líquido do Período], [Receita Líquida] )
+
+Número de Companhias =
+DISTINCTCOUNT ( FactDRE[cd_cvm] )
+
+Contas Apresentadas =
+DISTINCTCOUNT ( FactDRE[codigo_conta] )
