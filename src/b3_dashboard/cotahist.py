@@ -108,7 +108,6 @@ def iter_quotation_records(path: str | Path) -> Iterator[dict]:
     source = Path(path)
     header_count = quotation_count = trailer_count = 0
     trailer_declared_count: int | None = None
-    generation_date = ""
 
     with source.open("rb") as handle:
         for line_number, line in enumerate(handle, start=1):
