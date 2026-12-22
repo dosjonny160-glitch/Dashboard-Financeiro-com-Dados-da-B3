@@ -1,0 +1,20 @@
+{
+  "status": "validado",
+  "fonte": "https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp",
+  "licenca": "ODbL — Open Data Commons Open Database License",
+  "arquivo_zip": "dfp_cia_aberta_2025.zip",
+  "arquivo_csv_origem": "dfp_cia_aberta_DRE_con_2025.csv",
+  "exercicio": 2025,
+  "linhas_dre": 15557,
+  "companhias": 445,
+  "moedas": [
+    "REAL"
+  ],
+  "escalas": [
+    "MIL",
+    "UNIDADE"
+  ],
+  "contas_distintas": 202,
+  "gerado_em_utc": "2026-12-22T23:55:46.956291+00:00",
+  "observacao": "Valores mantidos na moeda e escala reportadas pela companhia. Não se convertem moedas nem se comparam contas de grupos contábeis diferentes."
+}
