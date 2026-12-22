@@ -99,7 +99,7 @@ python -m pip install -r requirements.txt
 ### 4. Preparar os dados
 
 ~~~bash
-python scripts/01_preparar_dados.py --input data/raw/COTAHIST_2025.TXT --output data/processed
+python scripts/01_preparar_dados.py --input data/raw/COTAHIST.2025.TXT --output data/processed
 ~~~
 
 Ajuste o nome do arquivo para a edição que você baixou. O processo gera:
