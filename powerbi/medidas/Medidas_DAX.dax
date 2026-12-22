@@ -1,34 +1,75 @@
--- Dados contábeis publicados na DFP da CVM (DRE consolidada).
--- Valores permanecem na moeda e escala informadas pela companhia.
+-- DFP/CVM: valores contábeis são reportados em moeda e escala por companhia.
+-- Por segurança, as medidas retornam BLANK quando o contexto mistura moedas ou escalas.
+-- A análise comparativa deve selecionar uma empresa e um período, ou separar a escala.
+
+Valor Contábil em Contexto Homogêneo =
+VAR MoedaSelecionada = SELECTEDVALUE ( FactDRE[moeda] )
+VAR EscalaSelecionada = SELECTEDVALUE ( FactDRE[escala_moeda] )
+RETURN
+    IF (
+        NOT ISBLANK ( MoedaSelecionada ) && NOT ISBLANK ( EscalaSelecionada ),
+        SUM ( FactDRE[valor_conta] )
+    )
+
 Receita Líquida =
-CALCULATE (
-    SUM ( FactDRE[valor_conta] ),
-    FactDRE[codigo_conta] = "3.01"
-)
+VAR MoedaSelecionada = SELECTEDVALUE ( FactDRE[moeda] )
+VAR EscalaSelecionada = SELECTEDVALUE ( FactDRE[escala_moeda] )
+RETURN
+    IF (
+        NOT ISBLANK ( MoedaSelecionada ) && NOT ISBLANK ( EscalaSelecionada ),
+        CALCULATE (
+            SUM ( FactDRE[valor_conta] ),
+            FactDRE[codigo_conta] = "3.01"
+        )
+    )
 
 Custo dos Produtos e Serviços =
-CALCULATE (
-    SUM ( FactDRE[valor_conta] ),
-    FactDRE[codigo_conta] = "3.02"
-)
+VAR MoedaSelecionada = SELECTEDVALUE ( FactDRE[moeda] )
+VAR EscalaSelecionada = SELECTEDVALUE ( FactDRE[escala_moeda] )
+RETURN
+    IF (
+        NOT ISBLANK ( MoedaSelecionada ) && NOT ISBLANK ( EscalaSelecionada ),
+        CALCULATE (
+            SUM ( FactDRE[valor_conta] ),
+            FactDRE[codigo_conta] = "3.02"
+        )
+    )
 
 Resultado Bruto =
-CALCULATE (
-    SUM ( FactDRE[valor_conta] ),
-    FactDRE[codigo_conta] = "3.03"
-)
+VAR MoedaSelecionada = SELECTEDVALUE ( FactDRE[moeda] )
+VAR EscalaSelecionada = SELECTEDVALUE ( FactDRE[escala_moeda] )
+RETURN
+    IF (
+        NOT ISBLANK ( MoedaSelecionada ) && NOT ISBLANK ( EscalaSelecionada ),
+        CALCULATE (
+            SUM ( FactDRE[valor_conta] ),
+            FactDRE[codigo_conta] = "3.03"
+        )
+    )
 
 Resultado Antes do Resultado Financeiro e dos Tributos =
-CALCULATE (
-    SUM ( FactDRE[valor_conta] ),
-    FactDRE[codigo_conta] = "3.05"
-)
+VAR MoedaSelecionada = SELECTEDVALUE ( FactDRE[moeda] )
+VAR EscalaSelecionada = SELECTEDVALUE ( FactDRE[escala_moeda] )
+RETURN
+    IF (
+        NOT ISBLANK ( MoedaSelecionada ) && NOT ISBLANK ( EscalaSelecionada ),
+        CALCULATE (
+            SUM ( FactDRE[valor_conta] ),
+            FactDRE[codigo_conta] = "3.05"
+        )
+    )
 
 Resultado Líquido do Período =
-CALCULATE (
-    SUM ( FactDRE[valor_conta] ),
-    FactDRE[codigo_conta] = "3.11"
-)
+VAR MoedaSelecionada = SELECTEDVALUE ( FactDRE[moeda] )
+VAR EscalaSelecionada = SELECTEDVALUE ( FactDRE[escala_moeda] )
+RETURN
+    IF (
+        NOT ISBLANK ( MoedaSelecionada ) && NOT ISBLANK ( EscalaSelecionada ),
+        CALCULATE (
+            SUM ( FactDRE[valor_conta] ),
+            FactDRE[codigo_conta] = "3.11"
+        )
+    )
 
 Margem Líquida % =
 DIVIDE ( [Resultado Líquido do Período], [Receita Líquida] )
@@ -38,3 +79,10 @@ DISTINCTCOUNT ( FactDRE[cd_cvm] )
 
 Contas Apresentadas =
 DISTINCTCOUNT ( FactDRE[codigo_conta] )
+
+-- Use esta medida para alertar quando o contexto contém mais de uma escala/moeda.
+Contexto Financeiro Homogêneo =
+VAR UmaMoeda = HASONEVALUE ( FactDRE[moeda] )
+VAR UmaEscala = HASONEVALUE ( FactDRE[escala_moeda] )
+RETURN
+    IF ( UmaMoeda && UmaEscala, 1, 0 )
