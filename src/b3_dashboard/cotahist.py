@@ -120,7 +120,6 @@ def iter_quotation_records(path: str | Path) -> Iterator[dict]:
             record_type = _slice(raw, 1, 2)
             if record_type == "00":
                 header_count += 1
-                generation_date = _slice(raw, 24, 31)
                 if header_count != 1 or quotation_count or trailer_count:
                     raise CotahistFormatError("Header fora de posição ou duplicado.")
             elif record_type == "01":
