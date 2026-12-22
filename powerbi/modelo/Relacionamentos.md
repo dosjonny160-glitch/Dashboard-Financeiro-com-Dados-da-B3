@@ -1,25 +1,18 @@
-# Modelo de dados Power BI
+# Modelo dimensional — DFP/CVM
 
 ## Tabelas
-- FactCotacoes: uma linha por pregão, ticker, código BDI e tipo de mercado, conforme o filtro do processo.
-- DimData: calendário contínuo com ano, mês, ano-mês, trimestre e dia da semana.
-- DimAtivo: dimensão derivada de ticker, empresa, ISIN, especificação e tipo de mercado, com uma linha por ticker no recorte carregado.
+
+- FactDRE: uma linha por companhia, exercício, conta contábil e versão consolidada selecionada.
+- DimEmpresa: uma linha por código CVM, com CNPJ e denominação da companhia.
+- DimData: pode ser criada no Power BI a partir de FactDRE[data_referencia] caso sejam adicionados outros exercícios.
 
 ## Relacionamentos
 
-| Origem | Destino | Cardinalidade | Direção |
-|---|---|---|---|
-| DimData[Data] | FactCotacoes[data_pregao] | 1:* | Única |
-| DimAtivo[ticker] | FactCotacoes[ticker] | 1:* | Única |
+- DimEmpresa[cd_cvm] (1) → FactDRE[cd_cvm] (*), direção única.
+- DimData[Data] (1) → FactDRE[data_referencia] (*), caso a dimensão calendário seja criada.
 
-Não crie relacionamento bidirecional sem justificativa. Marque DimData como tabela de datas.
+## Cuidados
 
-## Página executiva sugerida
-1. Cartões: volume financeiro nominal, número de negócios, quantidade de títulos e variação observada do período.
-2. Linha: preço de último negócio por data e ticker.
-3. Barras: ranking de ativos por volume financeiro nominal.
-4. Matriz: ticker, empresa, último preço, variação observada, volume e negócios.
-5. Segmentadores: período, ticker e empresa.
-
-## Interpretação
-O volume financeiro e as cotações refletem os valores registrados na época. A B3 informa que sua série histórica não contém ajustes por inflação ou proventos. A variação do preço do primeiro ao último pregão do recorte é descritiva e não equivale ao retorno total de um investimento.
+- Manter a moeda e a escala como filtros/atributos; não somar valores de moedas ou escalas diferentes.
+- A medida de cada subtotal DRE deve filtrar o código de conta exato (por exemplo, 3.01, 3.03, 3.11) para evitar somar linhas-pai e linhas-filhas.
+- O dataset DFP é contábil. Não representa cotação de ações, volume de negociação ou retorno ao acionista.
