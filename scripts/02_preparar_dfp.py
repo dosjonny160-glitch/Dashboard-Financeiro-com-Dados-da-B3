@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from b3_dashboard.cvm import prepare_dre
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from b3_dashboard.cvm import prepare_dre  # noqa: E402
 
 
 def main() -> None:
