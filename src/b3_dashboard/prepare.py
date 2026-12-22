@@ -75,6 +75,11 @@ def prepare_file(input_file: str | Path, output_dir: str | Path) -> dict:
         if len(detail_rows) >= chunk_size:
             flush()
     flush()
+    if not grouped:
+        raise ValueError(
+            "Nenhum registro passou pelos filtros de mercado 010 e BDI 02. "
+            "Confira a edição do arquivo e o escopo definido para o dashboard."
+        )
 
     summary_rows = []
     for (ticker, market), agg in sorted(grouped.items()):
