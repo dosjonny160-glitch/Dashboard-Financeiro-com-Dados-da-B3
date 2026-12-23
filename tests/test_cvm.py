@@ -24,6 +24,12 @@ def test_parse_financial_value_handles_brazilian_decimal():
     assert parse_financial_value("-") is None
 
 
+def test_parse_financial_value_rejects_non_finite_values():
+    assert parse_financial_value("NaN") is None
+    assert parse_financial_value("Infinity") is None
+    assert parse_financial_value("-Infinity") is None
+
+
 def test_normalize_dre_filters_reference_year_and_latest_exercise():
     result = normalize_dre_frame(sample_frame(), 2025, "dre_con.csv")
     assert len(result) == 2
