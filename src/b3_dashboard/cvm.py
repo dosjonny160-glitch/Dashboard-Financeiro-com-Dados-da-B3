@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import unicodedata
 import zipfile
@@ -61,7 +62,7 @@ def parse_financial_value(value: object) -> float | None:
         number = float(text)
     except ValueError:
         return None
-    return number if pd.notna(number) else None
+    return number if math.isfinite(number) else None
 
 
 def normalize_dre_frame(frame: pd.DataFrame, year: int, source_file: str) -> pd.DataFrame:
