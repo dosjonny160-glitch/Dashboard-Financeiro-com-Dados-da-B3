@@ -13,6 +13,20 @@ Projeto de análise financeira com demonstrações contábeis padronizadas de co
 - **Arquivo:** recurso `dfp_cia_aberta_2025.zip`, descoberto por metadados CKAN; o processo valida a licença e o domínio oficial antes de baixar.
 - **Atualização:** os metadados do conjunto indicam revisão semanal.
 
+## Cobertura do snapshot publicado
+
+O relatório de qualidade gerado pelo pipeline para o exercício de 2025 registra:
+
+| Verificação | Resultado |
+|---|---:|
+| Linhas da DRE consolidada | 15.557 |
+| Companhias identificadas | 445 |
+| Códigos de conta distintos | 202 |
+| Moeda reportada | REAL |
+| Escalas encontradas | MIL e UNIDADE |
+
+Os valores permanecem na escala original informada pela companhia. A existência de duas escalas impede comparar valores absolutos sem antes padronizar a unidade; as medidas do modelo Power BI devem respeitar esse contexto. Os números acima descrevem o arquivo processado, não o universo completo de empresas listadas nem um ranking de desempenho de mercado.
+
 ## Objetivos analíticos
 
 - Comparar as linhas da DRE consolidada entre companhias.
