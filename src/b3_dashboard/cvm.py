@@ -75,7 +75,9 @@ def normalize_dre_frame(frame: pd.DataFrame, year: int, source_file: str) -> pd.
         "cnpj": frame[columns["cnpj"]].astype("string").str.strip(),
         "empresa": frame[columns["empresa"]].astype("string").str.strip(),
         "data_referencia": pd.to_datetime(
-            frame[columns["data_referencia"]], errors="coerce", dayfirst=True
+            frame[columns["data_referencia"]].astype("string").str.strip(),
+            format="%Y-%m-%d",
+            errors="coerce",
         ),
         "ordem_exercicio": frame[columns["ordem_exercicio"]].astype("string").str.strip(),
         "codigo_conta": frame[columns["codigo_conta"]].astype("string").str.strip(),
@@ -84,6 +86,12 @@ def normalize_dre_frame(frame: pd.DataFrame, year: int, source_file: str) -> pd.
         "moeda": frame[columns["moeda"]].astype("string").str.strip(),
         "escala_moeda": frame[columns["escala_moeda"]].astype("string").str.strip(),
     })
+    date_missing = result["data_referencia"].isna()
+    if date_missing.any():
+        raw_dates = frame.loc[date_missing, columns["data_referencia"]].astype("string").str.strip()
+        parsed_fallback = pd.to_datetime(raw_dates, errors="coerce", dayfirst=True)
+        result.loc[date_missing, "data_referencia"] = parsed_fallback
+
     result = result.dropna(subset=["cd_cvm", "empresa", "data_referencia", "codigo_conta", "valor_conta"])
     result = result[result["data_referencia"].dt.year == int(year)].copy()
     order = result["ordem_exercicio"].map(normalize)
