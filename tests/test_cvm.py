@@ -40,3 +40,10 @@ def test_normalize_dre_filters_reference_year_and_latest_exercise():
 def test_resolve_columns_fails_when_required_fields_are_missing():
     with pytest.raises(ValueError, match="Campos DFP ausentes"):
         resolve_columns(pd.DataFrame({"CD_CVM": [1]}))
+
+
+def test_normalize_dre_rejects_dataset_without_current_exercise_rows():
+    frame = sample_frame()
+    frame["ORDEM_EXERC"] = "PENÚLTIMO"
+    with pytest.raises(ValueError, match="não contém linhas marcadas"):
+        normalize_dre_frame(frame, 2025, "dre_con.csv")
