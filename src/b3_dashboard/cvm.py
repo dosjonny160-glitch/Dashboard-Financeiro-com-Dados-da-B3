@@ -87,8 +87,13 @@ def normalize_dre_frame(frame: pd.DataFrame, year: int, source_file: str) -> pd.
     result = result.dropna(subset=["cd_cvm", "empresa", "data_referencia", "codigo_conta", "valor_conta"])
     result = result[result["data_referencia"].dt.year == int(year)].copy()
     order = result["ordem_exercicio"].map(normalize)
-    if order.eq("ULTIMO").any():
-        result = result[order.eq("ULTIMO")].copy()
+    exercicio_atual = order.eq("ULTIMO")
+    if not exercicio_atual.any():
+        raise ValueError(
+            "A DRE não contém linhas marcadas como ORDEM_EXERC = 'ÚLTIMO'. "
+            "A seleção do exercício atual não pode ser presumida."
+        )
+    result = result[exercicio_atual].copy()
     result["ano"] = result["data_referencia"].dt.year.astype("int16")
     result["fonte"] = SOURCE_PAGE
     result["licenca"] = LICENSE
